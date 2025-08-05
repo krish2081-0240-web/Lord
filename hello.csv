@@ -1,0 +1,20 @@
+name, age,science,maths,english
+ram,13,57,60,70
+shyam,10,55,70,72
+hari,11,40, 80,50
+abc,12,60,85,60
+xyz,14,70.55,73
+import csv
+with open('hello.csv', 'r') as file:
+    reader = csv.DictReader(file)
+    data = list(reader)
+
+for row in data:
+    row['sum'] = int(row['science']) + int(row['maths']) + int(row['english'])
+
+
+with open('hello.csv', 'w', newline='') as file:
+    fieldnames = list(data[0].keys())
+    writer = csv.DictWriter(file, fieldnames=fieldnames)
+    writer.writeheader()
+    writer.writerows(data)
